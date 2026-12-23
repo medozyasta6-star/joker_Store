@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اشحن ببلاش</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07150f;color:white;font-family:Tahoma,Arial,sans-serif}
+header{background:#103d28;padding:20px;text-align:center;border-bottom:2px solid #20d477}
+header h1{color:#31ef8c;margin:0}
+.container{max-width:650px;margin:auto;padding:16px}
+.card{background:#14291f;padding:19px;border-radius:16px;margin:14px 0;border:1px solid #24573a}
+h2{color:#31ef8c}
+input,select{width:100%;padding:14px;margin:9px 0;border-radius:9px;border:1px solid #42634f;background:#07150f;color:white;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:bold}
+.mainbtn{width:100%;background:#20d477;color:#062314;margin-top:10px}
+.gray{background:#294638;color:white}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.nav button{background:#173a28;color:white;font-size:13px;padding:13px 5px}
+.nav button.active{background:#20d477;color:#062314}
+.section{display:none}.section.active{display:block}
+.points{background:linear-gradient(135deg,#12643c,#082c1c);text-align:center;padding:25px;border-radius:16px}
+.points h1{font-size:42px;color:#38f58e;margin:10px}
+.task,.product,.order{background:#193629;border-radius:13px;padding:15px;margin:12px 0;border:1px solid #315940}
+.tag{color:#f5d77b;font-size:13px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.msg{color:#ffd18a;text-align:center;white-space:pre-wrap;line-height:1.7}
+.hidden{display:none!important}
+footer{text-align:center;color:#8ba897;padding:25px}
+.small{font-size:12px;color:#b7c8bd;line-height:1.7}
+.status{display:inline-block;padding:5px 9px;border-radius:8px;background:#294638;color:#ffe09a;font-size:12px}
+.order button{width:100%;margin-top:7px}
+@media(max-width:420px){.nav{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <h1>⚡ اشحن ببلاش</h1>
+ <p>اجمع النقاط واستبدلها بالمكافآت ❤️</p>
+</header>
+<div class="container">
+ <div id="authBox" class="card">
+  <h2>أهلاً بيك ❤️</h2>
+  <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+  <input id="password" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="current-password">
+  <button class="mainbtn" id="signup">إنشاء حساب جديد</button>
+  <button class="mainbtn gray" id="login">تسجيل الدخول</button>
+  <p id="message" class="msg"></p>
+  <p class="small">لا تشارك كلمة المرور أو رموز التحقق مع أي شخص.</p>
+ </div>
+
+ <div id="site" class="hidden">
+  <div class="card">
+   <h3>أهلاً بيك في اشحن ببلاش 🎉</h3>
+   <p id="userEmail" class="small"></p>
+   <div class="points"><p>⭐ رصيد نقاطك</p><h1 id="points">0</h1><p>نقطة</p></div>
+  </div>
+  <div class="nav">
+   <button class="active" data-page="home">🏠 الرئيسية</button>
+   <button data-page="tasks">🎯 المهمات</button>
+   <button data-page="shop">🛍️ المتجر</button>
+   <button data-page="wheel">🎡 عجلة الحظ</button>
+   <button data-page="games">🎮 شحن الألعاب</button>
+   <button data-page="recharge">📱 الشحن</button>
+   <button data-page="orders">📦 طلباتي</button>
+   <button data-page="account">👤 حسابي</button>
+   <button id="adminTab" class="hidden" data-page="admin">🛠️ الإدارة</button>
+  </div>
+
+  <section id="home" class="section active">
+   <div class="card"><h2>مرحباً بك! 🚀</h2><p>ابدأ رحلتك في جمع النقاط واستبدالها بالمكافآت.</p><p class="small">طلبات الشحن تُسجّل للمراجعة. إرسال الطلب لا يعني تنفيذ الشحن أو خصم نقاط.</p></div>
+   <div class="card"><h2>🎯 مهماتك اليومية</h2><p>المهمات والإعلانات ستُفعّل بعد ربط مزود موثوق.</p><button class="mainbtn" onclick="openPage('tasks')">مشاهدة المهمات</button></div>
+   <div class="card"><h2>🎁 متجر المكافآت</h2><p>المكافآت تحتاج رصيداً وتمويلاً فعلياً قبل تفعيل الاستبدال.</p><button class="mainbtn" onclick="openPage('shop')">دخول المتجر</button></div>
+  </section>
+
+  <section id="tasks" class="section">
+   <h2>🎯 المهمات اليومية</h2>
+   <div class="task">
+    <h3>🎁 تسجيل الحضور اليومي</h3>
+    <p>اطلب مكافأة الحضور اليومية بقيمة 10 نقاط. الطلب يذهب للإدارة للمراجعة، وتُضاف النقاط بعد الموافقة فقط.</p>
+    <span class="tag">متاحة للمراجعة اليومية</span>
+    <button class="mainbtn" id="dailyCheckin">طلب مكافأة الحضور — 10 نقاط</button>
+    <p id="dailyTaskMessage" class="msg"></p>
+   </div>
+   <div class="task"><h3>📺 مشاهدة إعلان</h3><p>ستُفعّل بعد ربط شبكة إعلانات معتمدة والتحقق من المشاهدة.</p><span class="tag">غير مفعّلة حالياً</span></div>
+   <div class="task"><h3>👥 دعوة صديق</h3><p>ستُفعّل بعد إضافة نظام دعوات يمنع الحسابات الوهمية.</p><span class="tag">غير مفعّلة حالياً</span></div>
+   <p class="small">ملاحظة: لا توجد نقاط تلقائية أو مضمونة قبل مراجعة الطلب. لا تغيّر تاريخ جهازك لمحاولة تكرار المهمة.</p>
+  </section>
+
+  <section id="shop" class="section">
+   <h2>🛍️ متجر المكافآت</h2>
+   <div class="product"><h3>📱 شحن رصيد فودافون</h3><p>استبدل نقاطك برصيد فودافون.</p><button class="mainbtn" disabled>قريباً</button></div>
+   <div class="product"><h3>📱 شحن رصيد أورنج</h3><p>استبدل نقاطك برصيد أورنج.</p><button class="mainbtn" disabled>قريباً</button></div>
+   <div class="product"><h3>📱 شحن رصيد اتصالات</h3><p>استبدل نقاطك برصيد اتصالات.</p><button class="mainbtn" disabled>قريباً</button></div>
+   <div class="product"><h3>📱 شحن رصيد WE</h3><p>استبدل نقاطك برصيد WE.</p><button class="mainbtn" disabled>قريباً</button></div>
+  </section>
+
+  <section id="wheel" class="section">
+   <div class="card" style="text-align:center"><h2>🎡 عجلة الحظ</h2><div style="font-size:85px">🎡</div><p>المكافآت العشوائية ستُفعّل بعد إعداد نظام آمن لمنع التلاعب.</p><button class="mainbtn" disabled>قريباً</button></div>
+  </section>
+
+  <section id="games" class="section">
+   <div class="card">
+    <h2>🎮 شحن الألعاب</h2>
+    <p class="small">اختار اللعبة والباقة. سيتم تسجيل طلبك للمراجعة، ولن يتم الشحن تلقائياً.</p>
+    <label for="gameName">اللعبة</label>
+    <select id="gameName"><option value="Free Fire">Free Fire - Diamonds</option><option value="PUBG Mobile">PUBG Mobile - UC</option><option value="eFootball">eFootball - Coins</option><option value="FC Mobile">FC Mobile - Points</option><option value="Roblox">Roblox - Robux</option></select>
+    <label for="gamePlayerId">Player ID / اسم المستخدم</label>
+    <input id="gamePlayerId" type="text" maxlength="80" placeholder="اكتب Player ID أو اسم المستخدم">
+    <label for="gamePackage">الباقة المطلوبة</label>
+    <select id="gamePackage"><option value="باقة صغيرة - تحدد لاحقاً">باقة صغيرة - تحدد لاحقاً</option><option value="باقة متوسطة - تحدد لاحقاً">باقة متوسطة - تحدد لاحقاً</option><option value="باقة كبيرة - تحدد لاحقاً">باقة كبيرة - تحدد لاحقاً</option></select>
+    <label for="gameContact">وسيلة تواصل (اختياري)</label>
+    <input id="gameContact" type="text" maxlength="100" placeholder="رقم أو وسيلة تواصل">
+    <button class="mainbtn" id="sendGameOrder">إرسال طلب الشحن</button>
+    <p id="gameOrderMessage" class="msg"></p>
+   </div>
+  </section>
+
+  <section id="recharge" class="section">
+   <div class="card">
+    <h2>📱 طلب شحن الرصيد</h2>
+    <label for="network">الشبكة</label>
+    <select id="network"><option>Vodafone</option><option>Orange</option><option>Etisalat</option><option>WE</option></select>
+    <label for="phoneNumber">رقم الموبايل</label>
+    <input id="phoneNumber" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx">
+    <label for="rechargeValue">قيمة الشحن</label>
+    <select id="rechargeValue"><option>10 جنيه</option><option>15 جنيه</option><option>25 جنيه</option><option>50 جنيه</option><option>100 جنيه</option></select>
+    <button class="mainbtn" id="sendRecharge">إرسال طلب الرصيد</button>
+    <p id="rechargeMessage" class="msg"></p>
+   </div>
+  </section>
+
+  <section id="orders" class="section">
+   <div class="card"><h2>📦 طلباتي</h2><button class="mainbtn gray" id="refreshMyOrders">تحديث الطلبات</button><p id="myOrdersMessage" class="msg"></p><div id="myOrdersList"></div></div>
+  </section>
+
+  <section id="account" class="section">
+   <div class="card"><h2>👤 حسابي</h2><p>البريد الإلكتروني:</p><p id="accountEmail"></p><p>نقاطك:</p><h2 id="accountPoints">0</h2><button class="mainbtn gray" id="logout">تسجيل الخروج</button></div>
+  </section>
+
+  <section id="admin" class="section">
+   <div class="card"><h2>🛠️ لوحة الإدارة</h2><p class="small">راجع طلبات الشحن ومكافآت الحضور. الموافقة على الحضور تضيف 10 نقاط مرة واحدة.</p><button class="mainbtn gray" id="refreshAdmin">تحديث الطلبات</button><p id="adminMessage" class="msg"></p><h3>طلبات مكافأة الحضور</h3><div id="adminDailyClaims"></div><h3>طلبات الألعاب</h3><div id="adminGameOrders"></div><h3>طلبات الرصيد</h3><div id="adminRechargeOrders"></div></div>
+  </section>
+ </div>
+</div>
+<footer>جميع الحقوق محفوظة © اشحن ببلاش</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,serverTimestamp,addDoc,collection,getDocs,query,where,updateDoc,runTransaction} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyDK9gOJFuamMGbam70zUW4v8ztlZpE2DkU",
+ authDomain:"esh7an-bebalas.firebaseapp.com",
+ projectId:"esh7an-bebalas",
+ storageBucket:"esh7an-bebalas.firebasestorage.app",
+ messagingSenderId:"708013406695",
+ appId:"1:708013406695:web:c74f12adbbc6f883e42542",
+ measurementId:"G-G9S9JJSEM0"
+};
+const ADMIN_UID="QfKP4ETknrP3qiOTvmtnC6zvcxb2";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let currentUser=null;
+const withTimeout=(promise,ms=15000)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("انتهت مهلة الاتصال. تأكد من الإنترنت وافتح الموقع من رابط مستضاف عبر HTTPS ثم حاول مرة أخرى.")),ms))]);
+function showMessage(id,text){$(id).textContent=text}
+function friendlyError(e){
+ console.error(e);
+ const code=e?.code||"";
+ if(code.includes("permission-denied"))return"تم رفض العملية بسبب قواعد Firestore. راجع القواعد وانشرها (Publish).";
+ if(code.includes("unavailable")||code.includes("network"))return"تعذر الاتصال بـ Firebase. افحص الإنترنت وحاول مرة أخرى.";
+ if(code.includes("email-already-in-use"))return"هذا البريد مسجل بالفعل. استخدم تسجيل الدخول.";
+ if(code.includes("invalid-credential")||code.includes("wrong-password")||code.includes("user-not-found"))return"البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+ if(code.includes("weak-password"))return"كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
+ if(code.includes("invalid-email"))return"صيغة البريد الإلكتروني غير صحيحة.";
+ if(e?.message?.includes("انتهت مهلة الاتصال"))return e.message;
+ return"حصل خطأ: "+(e?.message||code||"غير معروف");
+}
+window.openPage=function(page){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.remove("active"));
+ $(page).classList.add("active");
+ const btn=document.querySelector('.nav button[data-page="'+page+'"]');
+ if(btn)btn.classList.add("active");
+ if(page==="orders")loadMyOrders();
+ if(page==="admin")loadAdminOrders();
+};
+document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
+
+$("signup").onclick=async()=>{
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||password.length<6){showMessage("message","اكتب بريد إلكتروني صحيح وكلمة مرور 6 أحرف على الأقل.");return;}
+ $("signup").disabled=true;showMessage("message","جاري إنشاء الحساب...");
+ try{
+  const result=await withTimeout(createUserWithEmailAndPassword(auth,email,password));
+  await withTimeout(setDoc(doc(db,"users",result.user.uid),{email,points:0,createdAt:serverTimestamp()}));
+  showMessage("message","تم إنشاء الحساب بنجاح.");
+ }catch(e){showMessage("message",friendlyError(e));}
+ finally{$("signup").disabled=false;}
+};
+$("login").onclick=async()=>{
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){showMessage("message","اكتب البريد الإلكتروني وكلمة المرور.");return;}
+ $("login").disabled=true;showMessage("message","جاري تسجيل الدخول...");
+ try{await withTimeout(signInWithEmailAndPassword(auth,email,password));showMessage("message","");}
+ catch(e){showMessage("message",friendlyError(e));}
+ finally{$("login").disabled=false;}
+};
+$("logout").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ $("authBox").classList.toggle("hidden",!!user);
+ $("site").classList.toggle("hidden",!user);
+ if(!user)return;
+ $("userEmail").textContent=user.email||"";
+ $("accountEmail").textContent=user.email||"";
+ $("adminTab").classList.toggle("hidden",user.uid!==ADMIN_UID);
+ try{
+  const ref=doc(db,"users",user.uid);
+  let snap=await withTimeout(getDoc(ref));
+  if(!snap.exists()){
+   await withTimeout(setDoc(ref,{email:user.email||"",points:0,createdAt:serverTimestamp()}));
+   snap=await withTimeout(getDoc(ref));
+  }
+  const pts=snap.data()?.points??0;
+  $("points").textContent=pts;$("accountPoints").textContent=pts;
+ }catch(e){$("points").textContent="—";$("accountPoints").textContent="تعذر التحميل";console.error(e);}
+});
+
+async function submitOrder(collectionName,data,messageId,buttonId){
+ const user=auth.currentUser;
+ if(!user){showMessage(messageId,"سجّل الدخول أولاً.");return;}
+ const btn=$(buttonId);btn.disabled=true;showMessage(messageId,"جاري إرسال الطلب...");
+ try{
+  await withTimeout(addDoc(collection(db,collectionName),{
+   ...data,uid:user.uid,email:user.email||"",status:"pending",createdAt:serverTimestamp()
+  }));
+  showMessage(messageId,"تم تسجيل طلبك بنجاح وإرساله للمراجعة. لم يتم الشحن أو خصم نقاط حتى الآن.");
+ }catch(e){showMessage(messageId,friendlyError(e));}
+ finally{btn.disabled=false;}
+}
+$("sendGameOrder").onclick=()=>{
+ const playerId=$("gamePlayerId").value.trim();
+ if(!playerId){showMessage("gameOrderMessage","اكتب Player ID أو اسم المستخدم.");return;}
+ if(playerId.length>80){showMessage("gameOrderMessage","الـ ID يجب ألا يزيد عن 80 حرفاً.");return;}
+ submitOrder("gameOrders",{game:$("gameName").value,playerId,package:$("gamePackage").value,contact:$("gameContact").value.trim()},"gameOrderMessage","sendGameOrder");
+};
+$("sendRecharge").onclick=()=>{
+ const phone=$("phoneNumber").value.trim();
+ if(!/^01[0125][0-9]{8}$/.test(phone)){showMessage("rechargeMessage","اكتب رقم موبايل مصري صحيح مكوّن من 11 رقم.");return;}
+ submitOrder("rechargeOrders",{network:$("network").value,phone,value:$("rechargeValue").value},"rechargeMessage","sendRecharge");
+};
+
+function addOrderCard(parent,data,type,id){
+ const card=document.createElement("div");card.className="order";
+ const title=document.createElement("strong");
+ title.textContent=type==="game"?"🎮 "+(data.game||"طلب لعبة"):"📱 "+(data.network||"طلب رصيد");
+ const detail=document.createElement("p");
+ detail.textContent=type==="game"?`Player ID: ${data.playerId||""} — الباقة: ${data.package||""}`:`الرقم: ${data.phone||""} — القيمة: ${data.value||""}`;
+ const status=document.createElement("span");status.className="status";
+ status.textContent=statusLabel(data.status);
+ card.append(title,detail,status);
+ if(data.email){const email=document.createElement("p");email.className="small";email.textContent="البريد: "+data.email;card.append(email);}
+ parent.append(card);
+}
+function statusLabel(s){return s==="approved"?"تمت الموافقة":s==="rejected"?"مرفوض":"قيد المراجعة";}
+async function loadMyOrders(){
+ if(!currentUser)return;
+ showMessage("myOrdersMessage","جاري تحميل طلباتك...");
+ $("myOrdersList").innerHTML="";
+ try{
+  const [g,r]=await Promise.all([
+   withTimeout(getDocs(query(collection(db,"gameOrders"),where("uid","==",currentUser.uid)))),
+   withTimeout(getDocs(query(collection(db,"rechargeOrders"),where("uid","==",currentUser.uid))))
+  ]);
+  const rows=[];
+  g.forEach(d=>rows.push({data:d.data(),type:"game"}));
+  r.forEach(d=>rows.push({data:d.data(),type:"recharge"}));
+  rows.sort((a,b)=>(b.data.createdAt?.seconds||0)-(a.data.createdAt?.seconds||0));
+  if(!rows.length){showMessage("myOrdersMessage","لا توجد طلبات حتى الآن.");return;}
+  rows.forEach(x=>addOrderCard($("myOrdersList"),x.data,x.type));
+  showMessage("myOrdersMessage","طلباتك المسجلة: "+rows.length);
+ }catch(e){showMessage("myOrdersMessage",friendlyError(e));}
+}
+$("dailyCheckin").onclick=async()=>{
+ const user=auth.currentUser;
+ if(!user){showMessage("dailyTaskMessage","سجّل الدخول أولاً.");return;}
+ const btn=$("dailyCheckin");btn.disabled=true;
+ showMessage("dailyTaskMessage","جاري تسجيل طلب الحضور...");
+ // التاريخ المحلي يستخدم كمعرّف لليوم؛ الموافقة اليدوية مطلوبة لمنع صرف نقاط تلقائياً.
+ const today=new Date().toLocaleDateString("en-CA");
+ const claimId=user.uid+"_"+today;
+ try{
+  const claimRef=doc(db,"dailyClaims",claimId);
+  const existing=await withTimeout(getDoc(claimRef));
+  if(existing.exists()){
+   const st=existing.data().status;
+   showMessage("dailyTaskMessage",st==="approved"?"تم اعتماد مكافأة اليوم بالفعل.":st==="rejected"?"تم رفض طلب اليوم. يمكنك المحاولة في يوم آخر.":"طلب اليوم موجود بالفعل وينتظر مراجعة الإدارة.");
+   return;
+  }
+  await withTimeout(setDoc(claimRef,{
+   uid:user.uid,email:user.email||"",taskId:"daily_checkin",
+   claimDate:today,points:10,status:"pending",createdAt:serverTimestamp()
+  }));
+  showMessage("dailyTaskMessage","تم تسجيل طلب مكافأة الحضور (10 نقاط). ستُضاف النقاط بعد موافقة الإدارة.");
+ }catch(e){showMessage("dailyTaskMessage",friendlyError(e));}
+ finally{btn.disabled=false;}
+};
+$("refreshMyOrders").onclick=loadMyOrders;
+
+async function loadAdminOrders(){
+ if(currentUser?.uid!==ADMIN_UID){showMessage("adminMessage","غير مصرح لك بالدخول.");return;}
+ showMessage("adminMessage","جاري تحميل الطلبات...");
+ $("adminGameOrders").innerHTML="";$("adminRechargeOrders").innerHTML="";
+ try{
+  const [daily,g,r]=await Promise.all([
+   withTimeout(getDocs(collection(db,"dailyClaims"))),
+   withTimeout(getDocs(collection(db,"gameOrders"))),
+   withTimeout(getDocs(collection(db,"rechargeOrders")))
+  ]);
+  renderDailyClaims(daily);
+  renderAdminList(g,"adminGameOrders","gameOrders","game");
+  renderAdminList(r,"adminRechargeOrders","rechargeOrders","recharge");
+  showMessage("adminMessage","تم تحديث الطلبات.");
+ }catch(e){showMessage("adminMessage",friendlyError(e));}
+}
+function renderDailyClaims(snapshot){
+ const parent=$("adminDailyClaims");parent.innerHTML="";
+ if(snapshot.empty){parent.textContent="لا توجد طلبات حضور حالياً.";return;}
+ const docs=[];snapshot.forEach(d=>docs.push(d));
+ docs.sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));
+ docs.forEach(d=>{
+  const data=d.data(),card=document.createElement("div");card.className="order";
+  const title=document.createElement("strong");title.textContent="🎁 طلب حضور يومي — 10 نقاط";
+  const info=document.createElement("p");info.textContent=`${data.email||data.uid} — التاريخ: ${data.claimDate||"غير محدد"} — الحالة: ${statusLabel(data.status)}`;
+  card.append(title,info);
+  if(data.status==="pending"){
+   const approve=document.createElement("button");approve.className="mainbtn";approve.textContent="موافقة وإضافة 10 نقاط";
+   const reject=document.createElement("button");reject.className="mainbtn gray";reject.textContent="رفض الطلب";
+   const feedback=document.createElement("p");feedback.className="msg";
+   approve.onclick=async()=>{
+    approve.disabled=true;reject.disabled=true;feedback.textContent="جاري اعتماد المكافأة...";
+    try{
+     await withTimeout(runTransaction(db,async tx=>{
+      const claimRef=doc(db,"dailyClaims",d.id),userRef=doc(db,"users",data.uid);
+      const claimSnap=await tx.get(claimRef),userSnap=await tx.get(userRef);
+      if(!claimSnap.exists()||claimSnap.data().status!=="pending")throw new Error("تمت معالجة الطلب مسبقاً.");
+      if(!userSnap.exists())throw new Error("حساب المستخدم غير موجود.");
+      const currentPoints=Number(userSnap.data().points||0);
+      tx.update(userRef,{points:currentPoints+10});
+      tx.update(claimRef,{status:"approved",reviewedAt:serverTimestamp()});
+     }));
+     feedback.textContent="تمت الموافقة وإضافة 10 نقاط.";
+    }catch(e){feedback.textContent=friendlyError(e);approve.disabled=false;reject.disabled=false;}
+   };
+   reject.onclick=async()=>{
+    reject.disabled=true;approve.disabled=true;
+    try{await withTimeout(updateDoc(doc(db,"dailyClaims",d.id),{status:"rejected",reviewedAt:serverTimestamp()}));feedback.textContent="تم رفض الطلب.";}
+    catch(e){feedback.textContent=friendlyError(e);reject.disabled=false;approve.disabled=false;}
+   };
+   card.append(approve,reject,feedback);
+  }
+  parent.append(card);
+ });
+}
+function renderAdminList(snapshot,target,collectionName,type){
+ const parent=$(target);
+ if(snapshot.empty){parent.textContent="لا توجد طلبات حالياً.";return;}
+ const docs=[];snapshot.forEach(d=>docs.push(d));docs.sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));
+ docs.forEach(d=>{
+  const data=d.data(),card=document.createElement("div");card.className="order";
+  const title=document.createElement("strong");title.textContent=type==="game"?"🎮 "+(data.game||"لعبة"):"📱 "+(data.network||"رصيد");
+  const details=document.createElement("p");details.textContent=type==="game"?`Player ID: ${data.playerId||""} — الباقة: ${data.package||""}`:`الرقم: ${data.phone||""} — القيمة: ${data.value||""}`;
+  const email=document.createElement("p");email.className="small";email.textContent="البريد: "+(data.email||"");
+  const select=document.createElement("select");
+  [["pending","قيد المراجعة"],["approved","تمت الموافقة"],["rejected","مرفوض"]].forEach(([v,label])=>{const o=document.createElement("option");o.value=v;o.textContent=label;select.append(o);});
+  select.value=data.status||"pending";
+  const save=document.createElement("button");save.className="mainbtn";save.textContent="حفظ حالة الطلب";
+  const feedback=document.createElement("p");feedback.className="msg";
+  save.onclick=async()=>{
+   save.disabled=true;feedback.textContent="جاري الحفظ...";
+   try{await withTimeout(updateDoc(doc(db,collectionName,d.id),{status:select.value}));feedback.textContent="تم تحديث الحالة."; }
+   catch(e){feedback.textContent=friendlyError(e);}
+   finally{save.disabled=false;}
+  };
+  card.append(title,details,email,select,save,feedback);parent.append(card);
+ });
+}
+$("refreshAdmin").onclick=loadAdminOrders;
+</script>
+</body>
+</html>
